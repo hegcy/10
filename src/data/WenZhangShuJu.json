@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "title": "如何下载Vue",
+    "content": "如何下载Vue\n\nVue是一款流行的JavaScript框架，用于构建用户界面。以下是下载和使用Vue的几种方式：\n\n1. 使用CDN引入\n\n最简单的方式是通过CDN直接引入Vue：\n\n```html\n<script src=\"https://unpkg.com/vue@3/dist/vue.global.js\"></script>\n```\n\n\n2. 使用npm安装\n\n在项目中使用npm安装Vue：\n\n```bash\nnpm install vue@latest\n```\n\n\n3. 使用Vue CLI\n\n使用Vue CLI创建新项目：\n\n```bash\nnpm install -g @vue/cli\nvue create my-project\n```\n\n\n4. 使用Vite\n\n使用Vite快速创建Vue项目：\n\n```bash\nnpm create vite@latest my-vue-app -- --template vue\ncd my-vue-app\nnpm install\nnpm run dev\n```\n\n\n5. 下载离线版本\n\n你也可以从Vue官网下载离线版本：\n\nhttps://vuejs.org/guide/quick-start.html#download-and-self-host\n\n选择适合你的方式开始使用Vue吧！",
+    "author": "管理员",
+    "date": "2023-06-15"
+  },
+  {
+    "id": 2,
+    "title": "Vue的基础代码",
+    "content": "Vue的基础代码\n\n以下是Vue 3的基础代码结构示例：\n\n1. 创建Vue应用\n\n```javascript\nimport { createApp } from 'vue'\nimport App from './App.vue'\n\ncreateApp(App).mount('#app')\n```\n\n\n2. 基础组件结构\n\n```vue\n<template>\n  <div>\n    <h1>{{ message }}</h1>\n    <button @click=\"count++\">点击次数: {{ count }}</button>\n  </div>\n</template>\n\n<script setup>\nimport { ref } from 'vue'\n\nconst message = ref('Hello Vue!')\nconst count = ref(0)\n</script>\n\n<style scoped>\nh1 {\n  color: blue;\n}\n</style>\n```\n\n\n3. 响应式数据\n\n```javascript\nimport { ref, reactive } from 'vue'\n\n// 基本类型响应式\nconst count = ref(0)\n\n// 对象响应式\nconst user = reactive({\n  name: '张三',\n  age: 25\n})\n```\n\n\n4. 计算属性\n\n```javascript\nimport { ref, computed } from 'vue'\n\nconst count = ref(0)\nconst doubleCount = computed(() => count.value * 2)\n```\n\n\n5. 生命周期钩子\n\n```javascript\nimport { onMounted, onUnmounted } from 'vue'\n\nonMounted(() => {\n  console.log('组件已挂载')\n})\n\nonUnmounted(() => {\n  console.log('组件已卸载')\n})\n```\n\n这些是Vue 3的基础代码结构，掌握这些可以帮助你快速开始Vue开发。",
+    "author": "管理员",
+    "date": "2023-06-16"
+  },
+  {
+    "id": 3,
+    "title": "数据类型-数组",
+    "content": "数据类型-数组\n\n在Vue中，数组是常用的数据类型之一，用于存储和管理列表数据。\n\n1. 数组的创建\n\n```javascript\nimport { ref, reactive } from 'vue'\n\n// 使用ref创建数组\nconst fruits = ref(['苹果', '香蕉', '橙子'])\n\n// 使用reactive创建数组\nconst vegetables = reactive(['胡萝卜', '西红柿', '黄瓜'])\n```\n\n\n2. 数组的基本操作\n\n```javascript\n// 添加元素\nfruits.value.push('葡萄')\nfruits.value.unshift('草莓')\n\n// 删除元素\nfruits.value.pop() // 删除最后一个元素\nfruits.value.shift() // 删除第一个元素\nfruits.value.splice(1, 1) // 删除索引1的元素\n\n// 修改元素\nfruits.value[0] = '蓝莓'\n\n// 查找元素\nconst index = fruits.value.indexOf('香蕉')\n```\n\n\n3. 响应式更新\n\n在Vue中，以下数组方法会触发视图更新：\n\n- push()\n- pop()\n- shift()\n- unshift()\n- splice()\n- sort()\n- reverse()\n\n\n4. 计算属性与数组\n\n```javascript\n// 过滤数组\nconst filteredFruits = computed(() => {\n  return fruits.value.filter(fruit => fruit.includes('苹'))\n})\n\n// 数组长度\nconst fruitCount = computed(() => fruits.value.length)\n```\n\n\n5. v-for指令\n\n在模板中使用v-for渲染数组：\n\n```vue\n<ul>\n  <li v-for=\"(fruit, index) in fruits\" :key=\"index\">\n    {{ index + 1 }}. {{ fruit }}\n  </li>\n</ul>\n```\n\n数组是Vue中非常重要的数据结构，合理使用数组可以高效地管理列表数据。",
+    "author": "管理员",
+    "date": "2023-06-17"
+  },
+  {
+    "id": 4,
+    "title": "程序控制流",
+    "content": "程序控制流\n\n在Vue的JavaScript代码中，你可以使用各种程序控制流语句来控制代码的执行流程。\n\n1. 条件语句\n\nif-else语句\n\n```javascript\nif (count.value > 10) {\n  message.value = '数量大于10'\n} else if (count.value > 5) {\n  message.value = '数量大于5'\n} else {\n  message.value = '数量小于等于5'\n}\n```\n\n\n三元运算符\n\n```javascript\nmessage.value = count.value > 10 ? '数量大于10' : '数量小于等于10'\n```\n\n\nswitch语句\n\n```javascript\nswitch (type.value) {\n  case 'A':\n    message.value = '类型A'\n    break\n  case 'B':\n    message.value = '类型B'\n    break\n  default:\n    message.value = '未知类型'\n}\n```\n\n\n2. 循环语句\n\nfor循环\n\n```javascript\nfor (let i = 0; i < fruits.value.length; i++) {\n  console.log(fruits.value[i])\n}\n```\n\n\nfor...in循环\n\n```javascript\nfor (const index in fruits.value) {\n  console.log(fruits.value[index])\n}\n```\n\n\nfor...of循环\n\n```javascript\nfor (const fruit of fruits.value) {\n  console.log(fruit)\n}\n```\n\n\nwhile循环\n\n```javascript\nlet i = 0\nwhile (i < fruits.value.length) {\n  console.log(fruits.value[i])\n  i++\n}\n```\n\n\n3. 异常处理\n\n```javascript\ntry {\n  // 可能会出错的代码\n  const result = riskyOperation()\n} catch (error) {\n  // 处理错误\n  console.error('发生错误:', error)\n} finally {\n  // 无论是否出错都会执行\n  cleanup()\n}\n```\n\n\n4. 模板中的条件渲染\n\n```vue\n<div v-if=\"isLoggedIn\">\n  欢迎回来！\n</div>\n<div v-else>\n  请先登录\n</div>\n\n<div v-show=\"isVisible\">\n  这个元素会根据isVisible的值显示或隐藏\n</div>\n```\n\n程序控制流是编写逻辑代码的基础，掌握这些语句可以帮助你实现各种复杂的业务逻辑。",
+    "author": "管理员",
+    "date": "2023-06-18"
+  },
+  {
+    "id": 5,
+    "title": "函数-涂鸦",
+    "content": "函数-涂鸦\n\n函数是JavaScript中的核心概念，也是Vue应用中常用的代码组织方式。\n\n1. 函数的定义\n\n普通函数\n\n```javascript\nfunction add(a, b) {\n  return a + b\n}\n```\n\n\n箭头函数\n\n```javascript\nconst add = (a, b) => a + b\n```\n\n\n方法定义\n\n```javascript\nconst user = {\n  name: '张三',\n  greet() {\n    return `你好，我是${this.name}`\n  }\n}\n```\n\n\n2. 函数参数\n\n默认参数\n\n```javascript\nfunction greet(name = '游客') {\n  return `你好，${name}！`\n}\n```\n\n\n剩余参数\n\n```javascript\nfunction sum(...numbers) {\n  return numbers.reduce((total, num) => total + num, 0)\n}\n```\n\n\n3. 高阶函数\n\n函数作为参数\n\n```javascript\nfunction forEach(arr, callback) {\n  for (let i = 0; i < arr.length; i++) {\n    callback(arr[i], i)\n  }\n}\n\nforEach([1, 2, 3], (num) => console.log(num))\n```\n\n\n函数作为返回值\n\n```javascript\nfunction makeMultiplier(factor) {\n  return function(number) {\n    return number * factor\n  }\n}\n\nconst double = makeMultiplier(2)\nconsole.log(double(5)) // 输出: 10\n```\n\n\n4. Vue中的函数使用\n\n事件处理函数\n\n```vue\n<button @click=\"handleClick\">点击我</button>\n\n<script setup>\nfunction handleClick() {\n  console.log('按钮被点击了')\n}\n</script>\n```\n\n\n计算属性函数\n\n```javascript\nimport { ref, computed } from 'vue'\n\nconst count = ref(0)\nconst doubleCount = computed(() => count.value * 2)\n```\n\n\n生命周期钩子函数\n\n```javascript\nimport { onMounted } from 'vue'\n\nonMounted(() => {\n  console.log('组件已挂载')\n})\n```\n\n\n5. 涂鸦应用中的函数示例\n\n在涂鸦应用中，我们可以使用函数来处理各种操作：\n\n```javascript\n// 绘制函数\nfunction drawLine(ctx, x1, y1, x2, y2, color) {\n  ctx.beginPath()\n  ctx.moveTo(x1, y1)\n  ctx.lineTo(x2, y2)\n  ctx.strokeStyle = color\n  ctx.stroke()\n}\n\n// 清除画布函数\nfunction clearCanvas(ctx, width, height) {\n  ctx.clearRect(0, 0, width, height)\n}\n\n// 保存画布函数\nfunction saveCanvas(canvas) {\n  return canvas.toDataURL('image/png')\n}\n```\n\n函数是代码复用和组织的重要方式，合理使用函数可以使代码更加模块化和可维护。",
+    "author": "管理员",
+    "date": "2023-06-19"
+  }
+]
