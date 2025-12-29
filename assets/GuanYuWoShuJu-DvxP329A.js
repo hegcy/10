@@ -1,0 +1,1 @@
+const t={name:"何广鑫",title:"广东科学技术职业学校的学生",bio:"热爱技术，喜欢分享，目前正在学习前端开发相关知识。",skills:["HTML5","CSS3","JavaScript","Vue.js","Git","Vite"]},i=s=>(Object.assign(t,s),s.skills&&(t.skills=s.skills),t);export{t as a,i as u};
